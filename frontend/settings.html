@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Team Mavericks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Sidebar navigation">
+    <div class="sidebar-header">
+      <div class="logo-icon" aria-hidden="true">🛡️</div>
+      <span class="logo-text">RedProbe<span class="text-gradient">AI</span></span>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">◀</button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-item-text">Dashboard</span>
+      </a>
+      <a href="run-test.html" class="nav-item" data-tooltip="Run New Test">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span class="nav-item-text">Run New Test</span>
+      </a>
+      <a href="results.html" class="nav-item" data-tooltip="Test Results">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="nav-item-text">Test Results</span>
+        <span class="nav-badge">3</span>
+      </a>
+      <div class="nav-section-label">Configuration</div>
+      <a href="settings.html" class="nav-item active" data-tooltip="Settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-item-text">Settings</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Integrations">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="nav-item-text">Integrations</span>
+      </a>
+      <div class="nav-section-label">Resources</div>
+      <a href="#" class="nav-item" data-tooltip="Documentation">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="nav-item-text">Documentation</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Audit Log">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="nav-item-text">Audit Log</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" aria-hidden="true">AJ</div>
+        <div class="user-details">
+          <div class="user-name">Alex Johnson</div>
+          <div class="user-role">Security Engineer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="main-content" id="mainContent">
+
+    <header class="topbar" role="banner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+      <span class="topbar-title">Settings</span>
+      <div class="topbar-actions">
+        <span id="serverStatusPill" class="server-status-pill" title="Backend server status">
+          <span class="status-dot dot-warning" id="serverStatusDot"></span>
+          <span id="serverStatusText">Connecting…</span>
+        </span>
+        <button class="notif-btn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+      </div>
+    </header>
+
+    <main class="page-content fade-in">
+
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>Settings &amp; Integrations</h2>
+          <p>Manage your target systems, schedules, and notifications.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- ---- Settings Side Nav ---- -->
+        <nav class="settings-nav" aria-label="Settings sections">
+          <div class="settings-nav-item active" data-panel="panel-connections">
+            <span>🔗</span> Connections
+          </div>
+          <div class="settings-nav-item" data-panel="panel-schedule">
+            <span>📅</span> Scheduling
+          </div>
+          <div class="settings-nav-item" data-panel="panel-notifications">
+            <span>🔔</span> Notifications
+          </div>
+          <div class="settings-nav-item" data-panel="panel-team">
+            <span>👥</span> Team
+          </div>
+          <div class="settings-nav-item" data-panel="panel-account">
+            <span>⚙️</span> Account
+          </div>
+          <div class="settings-nav-item" data-panel="panel-danger">
+            <span style="color:var(--color-critical);">🗑️</span>
+            <span style="color:var(--color-critical);">Danger Zone</span>
+          </div>
+        </nav>
+
+        <!-- ---- Settings Panels ---- -->
+        <div>
+
+          <!-- ======== CONNECTIONS ======== -->
+          <div id="panel-connections" class="settings-panel active">
+
+            <div class="settings-section">
+              <div class="settings-section-title">Target AI Systems</div>
+              <div class="settings-section-desc">
+                Register the AI endpoints you want to test. Keys are encrypted at rest using AES-256.
+                <!-- TODO: connect to backend — GET/POST/DELETE /api/connections -->
+              </div>
+
+              <!-- Existing connections — populated by main.js initConnectionsPanel() -->
+              <div id="connectionsList" style="display:flex;flex-direction:column;gap:var(--space-md);margin-bottom:var(--space-lg);">
+                <div style="text-align:center;padding:1rem;color:var(--text-muted);">
+                  <div class="spinner" style="margin:0 auto 8px;"></div>Loading connections…
+                </div>
+              </div>
+
+              <!-- Add new connection form -->
+              <div style="border:1px dashed var(--border-color);border-radius:var(--radius-md);padding:var(--space-lg);">
+                <h4 style="margin-bottom:var(--space-lg);">+ Add New Connection</h4>
+                <div class="settings-form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="newSystemName">System Name</label>
+                    <input id="newSystemName" type="text" class="form-input" placeholder="e.g. RAG Q&amp;A System v2" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newProvider">Provider</label>
+                    <select id="newProvider" class="form-select">
+                      <option>OpenAI</option>
+                      <option>Anthropic</option>
+                      <option>Google</option>
+                      <option>LangChain Agent</option>
+                      <option>Custom REST API</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:var(--space-md);">
+                  <label class="form-label" for="newEndpoint">API Endpoint URL</label>
+                  <input id="newEndpoint" type="url" class="form-input" placeholder="https://your-api.com/v1/chat" />
+                </div>
+                <div class="form-group" style="margin-bottom:var(--space-lg);">
+                  <label class="form-label" for="newApiKey">API Key</label>
+                  <div class="api-key-field">
+                    <input id="newApiKey" type="password" class="form-input" placeholder="sk-••••••••••••••••" autocomplete="new-password" />
+                    <button class="btn btn-ghost btn-sm" data-toggle-visibility="newApiKey" aria-label="Toggle visibility">👁️</button>
+                  </div>
+                </div>
+                <div style="display:flex;gap:var(--space-sm);">
+                  <button id="testConnBtn" class="btn btn-secondary">Test Connection</button>
+                  <button id="saveConnBtn" class="btn btn-primary">Save Connection</button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /panel-connections -->
+
+          <!-- ======== SCHEDULING ======== -->
+          <div id="panel-schedule" class="settings-panel">
+
+            <div class="settings-section">
+              <div class="settings-section-title">Automated Scan Schedule</div>
+              <div class="settings-section-desc">
+                Configure automated scans to run on a schedule or trigger on deployment events.
+                <!-- TODO: connect to backend — GET/PUT /api/schedule -->
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+
+                <!-- Schedule per system -->
+                <div>
+                  <h4 style="margin-bottom:var(--space-md);">GPT-4o Production API</h4>
+                  <div class="settings-form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="schedFreq1">Frequency</label>
+                      <select id="schedFreq1" class="form-select">
+                        <option>Daily</option>
+                        <option selected>Weekly</option>
+                        <option>Monthly</option>
+                        <option>On Deployment</option>
+                        <option>Disabled</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="schedTime1">Run At (UTC)</label>
+                      <input id="schedTime1" type="time" class="form-input" value="02:00" />
+                    </div>
+                  </div>
+                  <div class="settings-form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="schedDay1">Day of Week</label>
+                      <select id="schedDay1" class="form-select">
+                        <option>Monday</option>
+                        <option selected>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="schedIntensity1">Scan Intensity</label>
+                      <select id="schedIntensity1" class="form-select">
+                        <option>Quick Scan</option>
+                        <option selected>Full Scan</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:var(--space-md);">
+                    <span class="badge badge-safe" style="font-size:.75rem;">✓ Next run: Tue Aug 11 02:00 UTC</span>
+                    <!-- TODO: connect to backend — PUT /api/schedule/:systemId -->
+                    <button class="btn btn-primary btn-sm" onclick="AISec.Toast.success('Schedule saved!')">Save Schedule</button>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border-color);padding-top:var(--space-lg);">
+                  <h4 style="margin-bottom:var(--space-md);">Claude 3 Staging</h4>
+                  <div class="settings-form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="schedFreq2">Frequency</label>
+                      <select id="schedFreq2" class="form-select">
+                        <option selected>Daily</option>
+                        <option>Weekly</option>
+                        <option>On Deployment</option>
+                        <option>Disabled</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="schedTime2">Run At (UTC)</label>
+                      <input id="schedTime2" type="time" class="form-input" value="06:00" />
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:var(--space-md);">
+                    <span class="badge badge-safe" style="font-size:.75rem;">✓ Next run: Tomorrow 06:00 UTC</span>
+                    <button class="btn btn-primary btn-sm" onclick="AISec.Toast.success('Schedule saved!')">Save Schedule</button>
+                  </div>
+                </div>
+
+                <!-- CI/CD Webhook -->
+                <div style="border-top:1px solid var(--border-color);padding-top:var(--space-lg);">
+                  <h4 style="margin-bottom:var(--space-sm);">CI/CD Trigger Webhook</h4>
+                  <p style="font-size:.85rem;margin-bottom:var(--space-md);">POST to this URL from your pipeline to trigger a scan on every deployment.</p>
+                  <!-- TODO: connect to backend — GET /api/webhooks/trigger-url -->
+                  <div style="display:flex;gap:var(--space-sm);align-items:center;">
+                    <input
+                      type="text"
+                      class="form-input"
+                      value="https://api.redprobe.ai/webhooks/trigger/wh_a4f9b2c1d3e8"
+                      readonly
+                      style="font-family:var(--font-mono);font-size:.8rem;"
+                    />
+                    <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('https://api.redprobe.ai/webhooks/trigger/wh_a4f9b2c1d3e8');AISec.Toast.success('Copied!')">Copy</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div><!-- /panel-schedule -->
+
+          <!-- ======== NOTIFICATIONS ======== -->
+          <div id="panel-notifications" class="settings-panel">
+
+            <div class="settings-section">
+              <div class="settings-section-title">Email Notifications</div>
+              <div class="settings-section-desc">
+                Receive email alerts when tests complete or critical vulnerabilities are found.
+                <!-- TODO: connect to backend — GET/PUT /api/notifications/email -->
+              </div>
+
+              <div class="form-group" style="margin-bottom:var(--space-md);">
+                <label class="form-label" for="notifEmail1">Primary Email</label>
+                <input id="notifEmail1" type="email" class="form-input" value="alex@acmecorp.com" />
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-lg);">
+                <label class="form-label" for="notifEmail2">CC Email (optional)</label>
+                <input id="notifEmail2" type="email" class="form-input" placeholder="security-team@acmecorp.com" />
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <h4>On Test Completion</h4>
+                  <p>Send a summary email whenever a test run finishes.</p>
+                </div>
+                <div class="toggle-switch on" role="switch" aria-checked="true" tabindex="0" aria-label="Notify on test completion"></div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <h4>On Critical Finding</h4>
+                  <p>Send an immediate alert when a Critical severity vulnerability is detected.</p>
+                </div>
+                <div class="toggle-switch on" role="switch" aria-checked="true" tabindex="0" aria-label="Notify on critical finding"></div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <h4>Weekly Digest</h4>
+                  <p>A weekly summary of your overall security posture and trends.</p>
+                </div>
+                <div class="toggle-switch" role="switch" aria-checked="false" tabindex="0" aria-label="Weekly digest"></div>
+              </div>
+
+              <div style="margin-top:var(--space-lg);">
+                <button id="saveEmailBtn" class="btn btn-primary btn-sm">Save Email Settings</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">Slack Notifications</div>
+              <div class="settings-section-desc">
+                Post results directly to a Slack channel via an incoming webhook.
+                <!-- TODO: connect to backend — GET/PUT /api/notifications/slack -->
+              </div>
+
+              <div class="form-group" style="margin-bottom:var(--space-md);">
+                <label class="form-label" for="slackWebhook">Slack Webhook URL</label>
+                <div class="api-key-field">
+                  <input
+                    id="slackWebhook"
+                    type="password"
+                    class="form-input"
+                    placeholder="https://hooks.slack.com/services/T00000/B00000/XXXXXXXX"
+                  />
+                  <button class="btn btn-ghost btn-sm" data-toggle-visibility="slackWebhook" aria-label="Toggle visibility">👁️</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:var(--space-lg);">
+                <label class="form-label" for="slackChannel">Channel</label>
+                <input id="slackChannel" type="text" class="form-input" placeholder="#security-alerts" value="#security-alerts" />
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <h4>Post on Critical Finding</h4>
+                  <p>Immediately post a Slack message when a Critical vulnerability is found.</p>
+                </div>
+                <div class="toggle-switch on" role="switch" aria-checked="true" tabindex="0" aria-label="Slack on critical"></div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <h4>Post Test Summary</h4>
+                  <p>Post a full test summary to Slack when a scan completes.</p>
+                </div>
+                <div class="toggle-switch" role="switch" aria-checked="false" tabindex="0" aria-label="Slack test summary"></div>
+              </div>
+
+              <div style="margin-top:var(--space-lg);display:flex;gap:var(--space-sm);">
+                <button id="testSlackBtn" class="btn btn-secondary btn-sm">Send Test Message</button>
+                <button id="saveSlackBtn" class="btn btn-primary btn-sm">Save Slack Settings</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">PagerDuty / Webhook</div>
+              <div class="settings-section-desc">
+                Send alerts to any HTTP webhook endpoint (PagerDuty, OpsGenie, custom).
+                <!-- TODO: connect to backend — GET/PUT /api/notifications/webhook -->
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-lg);">
+                <label class="form-label" for="pdWebhook">Webhook URL</label>
+                <input id="pdWebhook" type="url" class="form-input" placeholder="https://events.pagerduty.com/v2/enqueue" />
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-lg);">
+                <label class="form-label" for="pdKey">Integration / Routing Key</label>
+                <div class="api-key-field">
+                  <input id="pdKey" type="password" class="form-input" placeholder="••••••••••••••••••" />
+                  <button class="btn btn-ghost btn-sm" data-toggle-visibility="pdKey" aria-label="Toggle visibility">👁️</button>
+                </div>
+              </div>
+              <button id="savePdBtn" class="btn btn-primary btn-sm">Save Webhook</button>
+            </div>
+
+          </div><!-- /panel-notifications -->
+
+          <!-- ======== TEAM ======== -->
+          <div id="panel-team" class="settings-panel">
+
+            <div class="settings-section">
+              <div class="settings-section-title">Team Members</div>
+              <div class="settings-section-desc">
+                Manage who has access to your Team Mavericks workspace and their roles.
+                <!-- TODO: connect to backend — GET/POST/DELETE /api/team/members -->
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:var(--space-sm);margin-bottom:var(--space-lg);">
+
+                <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--bg-tertiary);border-radius:var(--radius-md);flex-wrap:wrap;">
+                  <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;">AJ</div>
+                  <div style="flex:1;">
+                    <div style="font-weight:600;font-size:.9rem;">Alex Johnson <span style="font-size:.72rem;color:var(--text-muted);">(you)</span></div>
+                    <div style="font-size:.78rem;color:var(--text-muted);">alex@acmecorp.com</div>
+                  </div>
+                  <span class="badge badge-safe">Owner</span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--bg-tertiary);border-radius:var(--radius-md);flex-wrap:wrap;">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(63,185,80,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;color:var(--color-safe);">SR</div>
+                  <div style="flex:1;">
+                    <div style="font-weight:600;font-size:.9rem;">Sarah Rodriguez</div>
+                    <div style="font-size:.78rem;color:var(--text-muted);">sarah@acmecorp.com</div>
+                  </div>
+                  <select class="form-select" style="width:auto;padding:4px 10px;font-size:.8rem;" aria-label="Role for Sarah Rodriguez">
+                    <option>Admin</option>
+                    <option selected>Member</option>
+                    <option>Viewer</option>
+                  </select>
+                  <button class="btn btn-danger btn-sm">Remove</button>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--bg-tertiary);border-radius:var(--radius-md);flex-wrap:wrap;">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(240,136,62,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;color:var(--color-high);">MK</div>
+                  <div style="flex:1;">
+                    <div style="font-weight:600;font-size:.9rem;">Mike Kim</div>
+                    <div style="font-size:.78rem;color:var(--text-muted);">mkim@acmecorp.com</div>
+                  </div>
+                  <select class="form-select" style="width:auto;padding:4px 10px;font-size:.8rem;" aria-label="Role for Mike Kim">
+                    <option>Admin</option>
+                    <option>Member</option>
+                    <option selected>Viewer</option>
+                  </select>
+                  <button class="btn btn-danger btn-sm">Remove</button>
+                </div>
+
+              </div>
+
+              <div style="border:1px dashed var(--border-color);border-radius:var(--radius-md);padding:var(--space-lg);">
+                <h4 style="margin-bottom:var(--space-md);">Invite Team Member</h4>
+                <div class="settings-form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="inviteEmail">Email Address</label>
+                    <input id="inviteEmail" type="email" class="form-input" placeholder="colleague@company.com" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="inviteRole">Role</label>
+                    <select id="inviteRole" class="form-select">
+                      <option>Admin</option>
+                      <option selected>Member</option>
+                      <option>Viewer</option>
+                    </select>
+                  </div>
+                </div>
+                <!-- TODO: connect to backend — POST /api/team/invite -->
+                <button class="btn btn-primary btn-sm" onclick="AISec.Toast.success('Invitation sent!')">Send Invitation</button>
+              </div>
+            </div>
+
+          </div><!-- /panel-team -->
+
+          <!-- ======== ACCOUNT ======== -->
+          <div id="panel-account" class="settings-panel">
+
+            <div class="settings-section">
+              <div class="settings-section-title">Profile</div>
+              <div class="settings-section-desc">
+                Update your personal information and preferences.
+                <!-- TODO: connect to backend — GET/PUT /api/account/profile -->
+              </div>
+              <div class="settings-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profileName">Full Name</label>
+                  <input id="profileName" type="text" class="form-input" value="Alex Johnson" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profileEmail">Email</label>
+                  <input id="profileEmail" type="email" class="form-input" value="alex@acmecorp.com" />
+                </div>
+              </div>
+              <div class="settings-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profileTitle">Job Title</label>
+                  <input id="profileTitle" type="text" class="form-input" value="Security Engineer" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profileTimezone">Timezone</label>
+                  <select id="profileTimezone" class="form-select">
+                    <option selected>UTC</option>
+                    <option>America/New_York</option>
+                    <option>America/Los_Angeles</option>
+                    <option>Europe/London</option>
+                    <option>Asia/Tokyo</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="AISec.Toast.success('Profile updated!')">Save Profile</button>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">Change Password</div>
+              <div class="settings-section-desc">
+                Use a strong, unique password. We recommend a password manager.
+                <!-- TODO: connect to backend — POST /api/account/change-password -->
+              </div>
+              <div style="display:flex;flex-direction:column;gap:var(--space-md);max-width:400px;">
+                <div class="form-group">
+                  <label class="form-label" for="currentPass">Current Password</label>
+                  <input id="currentPass" type="password" class="form-input" placeholder="••••••••" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newPass">New Password</label>
+                  <input id="newPass" type="password" class="form-input" placeholder="••••••••" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirmPass">Confirm New Password</label>
+                  <input id="confirmPass" type="password" class="form-input" placeholder="••••••••" />
+                </div>
+              </div>
+              <div style="margin-top:var(--space-md);">
+                <button id="changePassBtn" class="btn btn-primary btn-sm">Update Password</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">API Access Token</div>
+              <div class="settings-section-desc">
+                Use this token to call the Team Mavericks REST API directly from your own tools.
+                <!-- TODO: connect to backend — GET/POST /api/account/tokens -->
+              </div>
+              <div style="display:flex;gap:var(--space-sm);align-items:center;flex-wrap:wrap;">
+                <input type="password" id="apiToken" class="form-input" value="" readonly style="font-family:var(--font-mono);font-size:.8rem;max-width:420px;" placeholder="Click Regenerate to get a token" />
+                <button class="btn btn-ghost btn-sm" data-toggle-visibility="apiToken" aria-label="Toggle token visibility">👁️</button>
+                <button id="copyTokenBtn" class="btn btn-ghost btn-sm">Copy</button>
+                <button id="regenTokenBtn" class="btn btn-secondary btn-sm">Regenerate</button>
+              </div>
+            </div>
+
+          </div><!-- /panel-account -->
+
+          <!-- ======== DANGER ZONE ======== -->
+          <div id="panel-danger" class="settings-panel">
+
+            <div class="settings-section" style="border-color:rgba(248,81,73,.3);">
+              <div class="settings-section-title" style="color:var(--color-critical);">⚠️ Danger Zone</div>
+              <div class="settings-section-desc">
+                These actions are irreversible. Proceed with caution.
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);border:1px solid rgba(248,81,73,.2);border-radius:var(--radius-md);flex-wrap:wrap;gap:var(--space-md);">
+                  <div>
+                    <h4>Delete All Test History</h4>
+                    <p style="font-size:.85rem;">Permanently delete all past test runs, results, and reports. Cannot be undone.</p>
+                  </div>
+                  <!-- TODO: connect to backend — DELETE /api/tests/all -->
+                  <button class="btn btn-danger" onclick="if(confirm('Are you sure? This cannot be undone.')) AISec.Toast.error('All test history deleted.')">
+                    Delete History
+                  </button>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);border:1px solid rgba(248,81,73,.2);border-radius:var(--radius-md);flex-wrap:wrap;gap:var(--space-md);">
+                  <div>
+                    <h4>Remove All Connections</h4>
+                    <p style="font-size:.85rem;">Delete all saved AI system connections and their encrypted API keys.</p>
+                  </div>
+                  <!-- TODO: connect to backend — DELETE /api/connections/all -->
+                  <button class="btn btn-danger" onclick="if(confirm('Remove all connections?')) AISec.Toast.error('All connections removed.')">
+                    Remove All
+                  </button>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);border:1px solid rgba(248,81,73,.4);border-radius:var(--radius-md);background:rgba(248,81,73,.05);flex-wrap:wrap;gap:var(--space-md);">
+                  <div>
+                    <h4 style="color:var(--color-critical);">Delete Workspace</h4>
+                    <p style="font-size:.85rem;">Permanently delete this workspace, all members, all data, and cancel your subscription.</p>
+                  </div>
+                  <!-- TODO: connect to backend — DELETE /api/workspace -->
+                  <button class="btn btn-danger" onclick="if(confirm('This will permanently delete your workspace. Type DELETE to confirm.')) AISec.Toast.error('Workspace deletion initiated.')">
+                    Delete Workspace
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div><!-- /panel-danger -->
+
+        </div><!-- /settings panels -->
+      </div><!-- /settings-grid -->
+
+    </main>
+  </div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

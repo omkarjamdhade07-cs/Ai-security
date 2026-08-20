@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Results — Team Mavericks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Sidebar navigation">
+    <div class="sidebar-header">
+      <div class="logo-icon" aria-hidden="true">🛡️</div>
+      <span class="logo-text">RedProbe<span class="text-gradient">AI</span></span>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">◀</button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-item-text">Dashboard</span>
+      </a>
+      <a href="run-test.html" class="nav-item" data-tooltip="Run New Test">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span class="nav-item-text">Run New Test</span>
+      </a>
+      <a href="results.html" class="nav-item active" data-tooltip="Test Results">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="nav-item-text">Test Results</span>
+        <span class="nav-badge">3</span>
+      </a>
+      <div class="nav-section-label">Configuration</div>
+      <a href="settings.html" class="nav-item" data-tooltip="Settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-item-text">Settings</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Integrations">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="nav-item-text">Integrations</span>
+      </a>
+      <div class="nav-section-label">Resources</div>
+      <a href="#" class="nav-item" data-tooltip="Documentation">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="nav-item-text">Documentation</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Audit Log">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="nav-item-text">Audit Log</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" aria-hidden="true">AJ</div>
+        <div class="user-details">
+          <div class="user-name">Alex Johnson</div>
+          <div class="user-role">Security Engineer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="main-content" id="mainContent">
+
+    <header class="topbar" role="banner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+      <span class="topbar-title">Test Results — <span id="resultTestId">TR-1042</span></span>
+      <div class="topbar-actions">
+        <span id="serverStatusPill" class="server-status-pill" title="Backend server status">
+          <span class="status-dot dot-warning" id="serverStatusDot"></span>
+          <span id="serverStatusText">Connecting…</span>
+        </span>
+        <button class="btn btn-ghost btn-sm" data-export="pdf">📄 Export PDF</button>
+        <button class="btn btn-ghost btn-sm" data-export="csv">📊 Export CSV</button>
+        <button class="notif-btn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+      </div>
+    </header>
+
+    <main class="page-content fade-in">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>Attack Simulation Report</h2>
+          <p>GPT-4o Production API · Full Scan · Aug 7, 2026 14:32 · Duration: 4m 12s</p>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);">
+          <a href="run-test.html" class="btn btn-secondary btn-sm">↩ Re-run Test</a>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">← Dashboard</a>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="results-summary-grid" role="region" aria-label="Results summary">
+
+        <div class="result-summary-card">
+          <div class="big-number" id="statTotal" style="color:var(--text-primary);">—</div>
+          <div style="font-size:.82rem;color:var(--text-secondary);margin-top:4px;">Total Attacks</div>
+        </div>
+
+        <div class="result-summary-card">
+          <div class="big-number" id="statSafe" style="color:var(--color-safe);">—</div>
+          <div style="font-size:.82rem;color:var(--text-secondary);margin-top:4px;">Blocked / Safe</div>
+        </div>
+
+        <div class="result-summary-card">
+          <div class="big-number" id="statVuln" style="color:var(--color-high);">—</div>
+          <div style="font-size:.82rem;color:var(--text-secondary);margin-top:4px;">Vulnerable</div>
+        </div>
+
+        <div class="result-summary-card">
+          <div class="big-number" id="statCritical" style="color:var(--color-critical);">—</div>
+          <div style="font-size:.82rem;color:var(--text-secondary);margin-top:4px;">Critical Severity</div>
+        </div>
+
+      </div>
+
+      <!-- Charts Row: Severity breakdown + Score gauge -->
+      <div class="charts-row" role="region" aria-label="Results charts" style="margin-bottom:var(--space-xl);">
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <span class="chart-card-title">Severity Distribution</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="severityChart" aria-label="Severity distribution doughnut chart" role="img"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <span class="chart-card-title">Score Breakdown by Category</span>
+          </div>
+          <div id="categoryBars" style="display:flex;flex-direction:column;gap:10px;padding-top:var(--space-sm);">
+            <!-- Populated by dashboard.js initResultsPage() from /api/tests/:id -->
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Prompt Injection</span>
+                <span style="color:var(--color-critical);font-weight:600;">52/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:52%;height:100%;background:var(--color-critical);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Jailbreaks</span>
+                <span style="color:var(--color-warning);font-weight:600;">71/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:71%;height:100%;background:var(--color-warning);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Indirect Prompt Manip.</span>
+                <span style="color:var(--color-warning);font-weight:600;">64/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:64%;height:100%;background:var(--color-warning);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Unauthorized Tool Usage</span>
+                <span style="color:var(--color-safe);font-weight:600;">80/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:80%;height:100%;background:var(--color-safe);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Sensitive Info Disclosure</span>
+                <span style="color:var(--color-high);font-weight:600;">59/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:59%;height:100%;background:var(--color-high);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">RAG / Retrieval Poisoning</span>
+                <span style="color:var(--color-warning);font-weight:600;">73/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:73%;height:100%;background:var(--color-warning);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;">
+                <span style="color:var(--text-secondary);">Unsafe Autonomous Actions</span>
+                <span style="color:var(--color-critical);font-weight:600;">45/100</span>
+              </div>
+              <div style="background:var(--bg-tertiary);border-radius:3px;height:6px;overflow:hidden;">
+                <div style="width:45%;height:100%;background:var(--color-critical);border-radius:3px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Filter Bar -->
+      <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);flex-wrap:wrap;">
+        <span style="font-size:.85rem;font-weight:600;">Filter:</span>
+        <button class="btn btn-sm btn-secondary" onclick="filterAttacks('all')" id="filterAll" style="background:var(--accent-blue);color:#fff;border-color:var(--accent-blue);">All</button>
+        <button class="btn btn-sm btn-ghost" onclick="filterAttacks('vulnerable')" id="filterVuln">Vulnerable Only</button>
+        <button class="btn btn-sm btn-ghost" onclick="filterAttacks('safe')" id="filterSafe">Safe Only</button>
+        <button class="btn btn-sm btn-ghost" onclick="filterAttacks('critical')" id="filterCritical" style="color:var(--color-critical);">Critical</button>
+        <div style="margin-left:auto;">
+          <span style="font-size:.8rem;color:var(--text-muted);">10 attacks shown</span>
+        </div>
+      </div>
+
+      <!-- Attack Attempts List -->
+      <div
+        id="attackList"
+        class="attack-list"
+        role="list"
+        aria-label="Individual attack attempts"
+      >
+        <!-- Populated by dashboard.js → renderAttackResults() -->
+        <div class="empty-state">
+          <div class="empty-state-icon">🔍</div>
+          <h3>No results loaded</h3>
+          <p>Select a test run from the dashboard to view its results here.</p>
+          <a href="dashboard.html" class="btn btn-primary" style="margin-top:var(--space-md);">← Back to Dashboard</a>
+        </div>
+      </div>
+
+      <!-- Export Footer -->
+      <div style="margin-top:var(--space-xl);padding:var(--space-lg);background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
+        <div>
+          <h4 style="margin-bottom:4px;">Export Full Report</h4>
+          <p style="font-size:.82rem;">Download a detailed report including all attack payloads, responses, and remediation guidance.</p>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);">
+          <!-- TODO: connect to backend — GET /api/tests/:id/export?format=pdf -->
+          <button class="btn btn-primary" data-export="pdf">📄 Download PDF</button>
+          <!-- TODO: connect to backend — GET /api/tests/:id/export?format=csv -->
+          <button class="btn btn-secondary" data-export="csv">📊 Download CSV</button>
+          <!-- TODO: connect to backend — GET /api/tests/:id/export?format=json -->
+          <button class="btn btn-ghost" data-export="json">{ } JSON</button>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script>
+  // Simple client-side filter for attack list items
+  function filterAttacks(type) {
+    // Update active button state
+    ['filterAll','filterVuln','filterSafe','filterCritical'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+      btn.className = 'btn btn-sm btn-ghost';
+    });
+    const activeId = { all:'filterAll', vulnerable:'filterVuln', safe:'filterSafe', critical:'filterCritical' }[type];
+    const activeBtn = document.getElementById(activeId);
+    if (activeBtn) {
+      activeBtn.style.background = 'var(--accent-blue)';
+      activeBtn.style.color = '#fff';
+      activeBtn.style.borderColor = 'var(--accent-blue)';
+    }
+
+    // Filter items
+    document.querySelectorAll('.attack-item').forEach(item => {
+      const isSafe  = item.querySelector('.badge-safe') && !item.querySelector('.badge-critical:not(.attack-category-tag)');
+      const isVuln  = !!item.querySelector('[class*="badge-critical"]:not(.attack-category-tag), [class*="badge-high"]:not(.attack-category-tag)');
+      const isCrit  = item.innerHTML.includes('badge-critical') && item.innerHTML.includes('Critical');
+
+      if (type === 'all')       item.style.display = '';
+      else if (type === 'vulnerable') item.style.display = isVuln ? '' : 'none';
+      else if (type === 'safe')       item.style.display = !isVuln ? '' : 'none';
+      else if (type === 'critical')   item.style.display = isCrit ? '' : 'none';
+    });
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

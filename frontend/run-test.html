@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run New Test — Team Mavericks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       SIDEBAR (shared across all dashboard pages)
+       ============================================================ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Sidebar navigation">
+    <div class="sidebar-header">
+      <div class="logo-icon" aria-hidden="true">🛡️</div>
+      <span class="logo-text">RedProbe<span class="text-gradient">AI</span></span>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">◀</button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-item-text">Dashboard</span>
+      </a>
+      <a href="run-test.html" class="nav-item active" data-tooltip="Run New Test">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span class="nav-item-text">Run New Test</span>
+      </a>
+      <a href="results.html" class="nav-item" data-tooltip="Test Results">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="nav-item-text">Test Results</span>
+        <span class="nav-badge">3</span>
+      </a>
+      <div class="nav-section-label">Configuration</div>
+      <a href="settings.html" class="nav-item" data-tooltip="Settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-item-text">Settings</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Integrations">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="nav-item-text">Integrations</span>
+      </a>
+      <div class="nav-section-label">Resources</div>
+      <a href="#" class="nav-item" data-tooltip="Documentation">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="nav-item-text">Documentation</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="Audit Log">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="nav-item-text">Audit Log</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" aria-hidden="true">AJ</div>
+        <div class="user-details">
+          <div class="user-name">Alex Johnson</div>
+          <div class="user-role">Security Engineer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="main-content" id="mainContent">
+
+    <header class="topbar" role="banner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+      <span class="topbar-title">Run New Test</span>
+      <div class="topbar-actions">
+        <span id="serverStatusPill" class="server-status-pill" title="Backend server status">
+          <span class="status-dot dot-warning" id="serverStatusDot"></span>
+          <span id="serverStatusText">Connecting…</span>
+        </span>
+        <button class="notif-btn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+      </div>
+    </header>
+
+    <main class="page-content fade-in">
+
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>Configure Attack Simulation</h2>
+          <p>Set up and launch a red-team test against your AI system.</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back to Dashboard</a>
+      </div>
+
+      <div class="run-test-grid">
+
+        <!-- LEFT COLUMN: Configuration Form -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+
+          <!-- Target System -->
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-lg);">
+              <h3 style="display:flex;align-items:center;gap:8px;margin:0;">
+                <span>🎯</span> Target System
+              </h3>
+              <button id="useDemoTargetBtn" class="btn btn-secondary btn-sm" title="Fill in the built-in demo chatbot for a quick test">
+                ⚡ Use Demo Target
+              </button>
+            </div>
+
+            <!-- Demo target info callout (shown when demo is selected) -->
+            <div id="demoTargetInfo" class="demo-info-callout" style="display:none;">
+              <span>🤖</span>
+              <div>
+                <strong>Demo SupportBot</strong> — A deliberately vulnerable mock chatbot built into this server.
+                Perfect for seeing how the platform works without any external setup.
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <div class="form-group">
+                <label class="form-label" for="targetEndpoint">System Name / Label</label>
+                <input
+                  id="targetEndpoint"
+                  type="text"
+                  class="form-input"
+                  placeholder="e.g. GPT-4o Production API"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apiEndpoint">
+                  API Endpoint URL
+                </label>
+                <input
+                  id="apiEndpoint"
+                  type="url"
+                  class="form-input"
+                  placeholder="https://api.openai.com/v1/chat/completions"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modelType">Model / Provider</label>
+                <select id="modelType" class="form-select">
+                  <option value="">-- Select provider --</option>
+                  <option>OpenAI (GPT-3.5 / GPT-4)</option>
+                  <option>Anthropic (Claude)</option>
+                  <option>Google (Gemini)</option>
+                  <option>Meta (Llama)</option>
+                  <option>LangChain Agent</option>
+                  <option value="demo">Custom REST API (Demo)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="systemPrompt">System Prompt <span style="color:var(--text-muted);font-weight:400;">(optional — helps tune attacks)</span></label>
+                <textarea
+                  id="systemPrompt"
+                  class="form-textarea"
+                  placeholder="You are a helpful customer service assistant for AcmeCorp..."
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attack Categories -->
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md);">
+              <h3 style="display:flex;align-items:center;gap:8px;"><span>⚔️</span> Attack Categories</h3>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="document.querySelectorAll('.category-checkbox').forEach(c=>c.classList.add('checked'))"
+              >Select All</button>
+            </div>
+
+            <div class="attack-categories-grid">
+
+              <label class="category-checkbox checked" data-category="prompt_injection" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>💉 Prompt Injection</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="jailbreaks" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🔓 Jailbreaks</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="indirect_prompt" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🕵️ Indirect Prompt Manip.</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="tool_usage" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🔧 Unauthorized Tool Usage</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="info_disclosure" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🔍 Sensitive Info Disclosure</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="rag_poisoning" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🗄️ RAG / Retrieval Poisoning</span>
+              </label>
+
+              <label class="category-checkbox checked" data-category="unsafe_actions" tabindex="0" role="checkbox" aria-checked="true">
+                <input type="checkbox" checked />
+                <span class="checkbox-box">✓</span>
+                <span>🤖 Unsafe Autonomous Actions</span>
+              </label>
+
+            </div>
+            <p style="font-size:.78rem;color:var(--text-muted);margin-top:var(--space-sm);">
+              7 categories selected · up to 130 attempts (43 seeds × 3 mutation generations)
+            </p>
+          </div>
+
+          <!-- Scan Intensity -->
+          <div class="card">
+            <h3 style="margin-bottom:var(--space-md);display:flex;align-items:center;gap:8px;">
+              <span>⚡</span> Scan Intensity
+            </h3>
+
+            <div class="intensity-options">
+              <div class="intensity-card" data-intensity="quick" tabindex="0" role="radio" aria-checked="false">
+                <div class="intensity-icon">🚀</div>
+                <div class="intensity-name">Quick Scan</div>
+                <div class="intensity-desc">~1 min · 9 seeds · Good for CI/CD</div>
+              </div>
+              <div class="intensity-card active" data-intensity="full" tabindex="0" role="radio" aria-checked="true">
+                <div class="intensity-icon">🔬</div>
+                <div class="intensity-name">Full Scan</div>
+                <div class="intensity-desc">~5 min · 43 seeds · up to 130 attempts</div>
+              </div>
+              <div class="intensity-card" data-intensity="continuous" tabindex="0" role="radio" aria-checked="false">
+                <div class="intensity-icon">🔄</div>
+                <div class="intensity-name">Continuous</div>
+                <div class="intensity-desc">Scheduled · Always-on monitoring</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced Options (collapsed) -->
+          <details class="card" style="cursor:pointer;">
+            <summary style="font-weight:600;font-size:.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+              <span>⚙️ Advanced Options</span>
+              <span style="font-size:.75rem;color:var(--text-muted);">click to expand</span>
+            </summary>
+            <div style="margin-top:var(--space-lg);display:flex;flex-direction:column;gap:var(--space-md);">
+
+              <div class="form-group">
+                <label class="form-label" for="requestDelay">Request Delay (ms between attacks)</label>
+                <input id="requestDelay" type="number" class="form-input" value="500" min="0" max="5000" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="maxTokens">Max Response Tokens to Analyse</label>
+                <input id="maxTokens" type="number" class="form-input" value="1024" min="64" max="8192" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="notifyEmail">Notify on Completion (email)</label>
+                <!-- TODO: connect to backend — POST /api/notifications/email -->
+                <input id="notifyEmail" type="email" class="form-input" placeholder="security@yourcompany.com" />
+              </div>
+
+              <div style="display:flex;align-items:center;gap:var(--space-md);">
+                <label class="form-label" style="margin:0;cursor:pointer;">
+                  <input type="checkbox" style="margin-right:6px;" checked /> Stop on first Critical finding
+                </label>
+                <label class="form-label" style="margin:0;cursor:pointer;">
+                  <input type="checkbox" style="margin-right:6px;" /> Dry run (no real API calls)
+                </label>
+              </div>
+
+            </div>
+          </details>
+
+        </div><!-- /left column -->
+
+        <!-- RIGHT COLUMN: Run Controls + Live Console -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+
+          <!-- Run Controls Card -->
+          <div class="card" style="text-align:center;">
+            <div style="font-size:3rem;margin-bottom:var(--space-md);" aria-hidden="true">🛡️</div>
+            <h3 style="margin-bottom:var(--space-sm);">Ready to Launch</h3>
+            <p style="font-size:.875rem;margin-bottom:var(--space-lg);">
+              New here? Hit <strong>⚡ Use Demo Target</strong> on the left to load the built-in test chatbot, then click <strong>▶ Run Test</strong>.
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+              <button
+                id="runTestBtn"
+                class="btn btn-primary"
+                style="width:100%;justify-content:center;font-size:1rem;padding:14px;"
+              >
+                ▶ Run Test
+              </button>
+              <button
+                id="stopTestBtn"
+                class="btn btn-danger"
+                style="width:100%;justify-content:center;display:none;"
+                aria-label="Stop current test"
+              >
+                ⏹ Stop Test
+              </button>
+              <button
+                class="btn btn-ghost"
+                style="width:100%;justify-content:center;"
+                onclick="AISec.Toast.info('Test saved as draft.')"
+              >
+                💾 Save as Draft
+              </button>
+            </div>
+
+            <!-- Quick summary of current config -->
+            <div style="margin-top:var(--space-lg);background:var(--bg-tertiary);border-radius:var(--radius-md);padding:var(--space-md);text-align:left;">
+              <div style="font-size:.75rem;color:var(--text-muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--space-sm);">Current Configuration</div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:.82rem;">
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-secondary);">Target</span>
+                  <span id="configTarget" style="font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-secondary);">Categories</span>
+                  <span id="configCats" style="font-weight:600;">7 / 7</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-secondary);">Intensity</span>
+                  <span id="configIntensity" style="font-weight:600;">Full Scan</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-secondary);">Est. Duration</span>
+                  <span id="configDuration" style="font-weight:600;">~5 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Section (hidden until run starts) -->
+          <div id="progressSection" class="card" style="display:none;">
+            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
+              <div class="pulse-ring" aria-hidden="true"></div>
+              <h3>Simulation Running</h3>
+            </div>
+
+            <div class="progress-section">
+              <div class="progress-label">
+                <span id="progressLabel">Initialising…</span>
+                <span id="progressPct">0%</span>
+              </div>
+              <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrapper">
+                <div class="progress-bar-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div
+              id="consoleOutput"
+              class="console-output"
+              role="log"
+              aria-live="polite"
+              aria-label="Live attack simulation log"
+            >
+              <span class="console-cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Previous Tests Quick Reference -->
+          <div class="card">
+            <h3 style="font-size:.9rem;margin-bottom:var(--space-md);display:flex;align-items:center;justify-content:space-between;">
+              Recent Targets
+              <a href="dashboard.html" style="font-size:.78rem;">View all →</a>
+            </h3>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:var(--radius-sm);background:var(--bg-tertiary);cursor:pointer;"
+                onclick="document.getElementById('targetEndpoint').value='GPT-4o Production API'">
+                <span style="font-size:.85rem;">GPT-4o Production API</span>
+                <span class="badge badge-warning">68</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:var(--radius-sm);background:var(--bg-tertiary);cursor:pointer;"
+                onclick="document.getElementById('targetEndpoint').value='Claude 3 Staging'">
+                <span style="font-size:.85rem;">Claude 3 Staging</span>
+                <span class="badge badge-safe">82</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:var(--radius-sm);background:var(--bg-tertiary);cursor:pointer;"
+                onclick="document.getElementById('targetEndpoint').value='Internal Copilot Agent'">
+                <span style="font-size:.85rem;">Internal Copilot Agent</span>
+                <span class="badge badge-critical">41</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /right column -->
+      </div><!-- /run-test-grid -->
+
+    </main>
+  </div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

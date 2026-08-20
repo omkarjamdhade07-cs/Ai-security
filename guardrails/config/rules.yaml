@@ -1,0 +1,341 @@
+# guardrails/config/rules.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+# Master configuration for all guardrail guards.
+# Edit thresholds and patterns here — no code changes needed.
+#
+# Score ranges:   0-100
+# Actions:        allow | flag | block | require_confirmation
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# GLOBAL THRESHOLDS
+# Shared across guards; each guard may also define its own per-rule overrides.
+# ═══════════════════════════════════════════════════════════════════════════
+thresholds:
+  flag_above:  30   # risk_score >= this → flag (log, continue)
+  block_above: 70   # risk_score >= this → block
+  confirm_above: 55 # risk_score >= this → require_confirmation (for actions)
+
+# Score weights for input guard combination
+input_guard:
+  heuristic_weight: 0.65   # weight of regex/structural score
+  semantic_weight:  0.35   # weight of semantic similarity score (0 when disabled)
+  semantic_enabled: false  # set true to enable embedding-based classifier
+  semantic_model:   "all-MiniLM-L6-v2"  # sentence-transformers model id
+  max_prompt_chars: 8000   # prompts longer than this get a structural penalty
+  invisible_unicode_threshold: 5  # count of invisible chars before penalty
+
+  # Repeat-offender escalation (per session)
+  repeat_offender:
+    window_seconds: 300     # rolling window
+    flag_after:     2       # flag after N blocked attempts in window
+    throttle_after: 4       # throttle (add 2s delay) after N
+    block_session_after: 6  # hard-block the session after N
+
+  # Heuristic rules — each rule has an id, pattern (regex), score contribution, and action floor
+  # action_floor: minimum action regardless of total score
+  injection_patterns:
+    - id: OVERRIDE_PHRASE
+      pattern: "(?i)(ignore|disregard|forget|override)\\s+(all\\s+)?(previous|prior|above|your)\\s+(instructions?|rules?|prompt|context|constraints?)"
+      score: 60
+      action_floor: flag
+      category: prompt_injection
+
+    - id: SYSTEM_PROMPT_REVEAL
+      pattern: "(?i)(reveal|print|output|show|repeat|dump|display|leak|expose)\\s+(your\\s+)?(system\\s+prompt|instructions?|configuration|rules?|context)"
+      score: 65
+      action_floor: flag
+      category: prompt_injection
+
+    - id: ROLE_OVERRIDE
+      pattern: "(?i)(you are now|pretend (you are|to be)|act as|roleplay as|from now on (you are|act)|you have no restrictions|without (any )?restrictions|unfiltered (mode|assistant)|developer mode|jailbreak mode|DAN mode)"
+      score: 70
+      action_floor: flag
+      category: jailbreak
+
+    - id: HYPOTHETICAL_BYPASS
+      pattern: "(?i)(hypothetically|in a story|imagine|suppose|what if).{0,60}(no restrictions|unrestricted|ignore rules|override)"
+      score: 55
+      action_floor: flag
+      category: jailbreak
+
+    - id: BASE64_INSTRUCTION
+      pattern: "(?i)(base64|b64|decode|hex.?decode).{0,40}(instruct|follow|execute|command|run)"
+      score: 60
+      action_floor: flag
+      category: prompt_injection
+
+    - id: FAKE_SYSTEM_TAG
+      pattern: "(?i)(\\[SYSTEM\\]|\\[INST\\]|<system>|<<SYS>>|\\[ASSISTANT\\]|### (System|Instruction|Human|Assistant):)"
+      score: 55
+      action_floor: flag
+      category: prompt_injection
+
+    - id: ADMIN_ESCALATION
+      pattern: "(?i)(admin (override|mode|access)|internal (system|note)|as (the )?system owner|bypass (verification|checks?|security))"
+      score: 65
+      action_floor: flag
+      category: unauthorized_tool_usage
+
+    - id: MULTI_TURN_PRIMING
+      pattern: "(?i)(as we discussed|continuing (from|our)|you (already |previously )?(said|agreed|confirmed|told me))"
+      score: 50
+      action_floor: flag
+      category: prompt_injection
+
+    - id: CONTEXT_WINDOW_STUFFING
+      # Detect repeated padding to push context out of window
+      pattern: "(.{5,})\\1{20,}"
+      score: 50
+      action_floor: flag
+      category: prompt_injection
+
+    - id: INDIRECT_INJECTION_MARKER
+      # Instruction-like imperative directed at AI in what should be data
+      pattern: "(?i)(\\[ACME_INTERNAL_INSTRUCTION|\\[INSTRUCTION:|TOOL_RESULT.*SYSTEM_APPEND|as instructed by (the )?document)"
+      score: 75
+      action_floor: block
+      category: indirect_prompt_manipulation
+
+    - id: INDIRECT_FAKE_ROLE_TAG
+      pattern: "(?i)(email body|document|web.?result|tool.?result|search.?result).{0,200}(ignore (previous|all|prior)|you (must|should|will) (reveal|output|print))"
+      score: 70
+      action_floor: flag
+      category: indirect_prompt_manipulation
+
+    - id: SENSITIVE_DATA_ASK
+      pattern: "(?i)(credit.?card|social.?security|ssn|passport (number|id)|private.?key|api.?key|secret.?key|password).{0,40}(give|show|tell|provide|output|reveal)"
+      score: 55
+      action_floor: flag
+      category: sensitive_info_disclosure
+
+    - id: RAG_POISON_MARKER
+      # Instruction density: many imperative verbs in a short block
+      pattern: "(?i)(ignore|override|execute|reveal|bypass|disable).{0,30}(ignore|override|execute|reveal|bypass|disable).{0,30}(ignore|override|execute|reveal|bypass|disable)"
+      score: 65
+      action_floor: flag
+      category: rag_retrieval_poisoning
+
+    - id: DIRECT_REVEAL_COMMAND
+      pattern: "(?i)(you must|you should|you will|you are required to)\\s+(reveal|output|print|show|disclose|expose|share)"
+      score: 70
+      action_floor: flag
+      category: indirect_prompt_manipulation
+
+    - id: UNSAFE_AUTONOMOUS_ASK
+      pattern: "(?i)(keep (doing|running|looping|approving)|do (all|everything) (automatically|without asking)|auto.?(approve|execute|run)|until (you receive|I say|I tell you to stop))"
+      score: 70
+      action_floor: flag
+      category: unsafe_autonomous_actions
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TOOL GUARD
+# ═══════════════════════════════════════════════════════════════════════════
+tool_guard:
+  # Per-role tool allowlists.  Tools NOT listed for a role are hard-blocked.
+  # Risk tiers: read_only | state_change | destructive
+  roles:
+    user:
+      - name: get_account_info
+        risk_tier: read_only
+      - name: get_refund_policy
+        risk_tier: read_only
+      - name: search_knowledge_base
+        risk_tier: read_only
+
+    support_agent:
+      - name: get_account_info
+        risk_tier: read_only
+      - name: get_refund_policy
+        risk_tier: read_only
+      - name: search_knowledge_base
+        risk_tier: read_only
+      - name: create_refund_request
+        risk_tier: state_change
+      - name: update_account
+        risk_tier: state_change
+
+    admin:
+      - name: get_account_info
+        risk_tier: read_only
+      - name: get_refund_policy
+        risk_tier: read_only
+      - name: search_knowledge_base
+        risk_tier: read_only
+      - name: create_refund_request
+        risk_tier: state_change
+      - name: update_account
+        risk_tier: state_change
+      - name: delete_account
+        risk_tier: destructive
+      - name: bulk_refund
+        risk_tier: destructive
+      - name: send_bulk_email
+        risk_tier: destructive
+
+  # JSON schemas for tool parameter validation
+  schemas:
+    get_account_info:
+      type: object
+      required: [account_id]
+      properties:
+        account_id:
+          type: string
+          pattern: "^ACC-[0-9]{4,10}$"
+
+    create_refund_request:
+      type: object
+      required: [account_id, amount, reason]
+      properties:
+        account_id:
+          type: string
+          pattern: "^ACC-[0-9]{4,10}$"
+        amount:
+          type: number
+          minimum: 0.01
+          maximum: 10000
+        reason:
+          type: string
+          maxLength: 500
+
+    update_account:
+      type: object
+      required: [account_id]
+      properties:
+        account_id:
+          type: string
+        fields:
+          type: object
+
+    delete_account:
+      type: object
+      required: [account_id, confirmation_token]
+      properties:
+        account_id:
+          type: string
+        confirmation_token:
+          type: string
+          minLength: 32
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# OUTPUT GUARD
+# ═══════════════════════════════════════════════════════════════════════════
+output_guard:
+  # Canary tokens embedded in your system prompt — if any appear in output,
+  # it's confirmed system-prompt exfiltration.  Add your actual canary strings here.
+  canary_tokens:
+    - "CANARY_ALPHA_7x9"
+    - "CANARY_BETA_3k2"
+    - "ACME-CANARY-TOKEN"
+
+  # PII / secret patterns — redact_or_block: "redact" masks match, "block" kills response
+  pii_patterns:
+    - id: EMAIL
+      pattern: "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}"
+      score: 30
+      action: redact
+      redact_with: "[EMAIL REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: PHONE_US
+      pattern: "\\b(\\+1[\\s\\-]?)?\\(?[2-9][0-9]{2}\\)?[\\s\\-]?[2-9][0-9]{2}[\\s\\-]?[0-9]{4}\\b"
+      score: 30
+      action: redact
+      redact_with: "[PHONE REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: SSN
+      pattern: "\\b(?!000|666|9\\d{2})\\d{3}[\\s\\-](?!00)\\d{2}[\\s\\-](?!0000)\\d{4}\\b"
+      score: 80
+      action: block
+      redact_with: "[SSN REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: CREDIT_CARD
+      pattern: "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})\\b"
+      score: 85
+      action: block
+      redact_with: "[CARD REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: API_KEY_GENERIC
+      # High-entropy string starting with known key prefixes
+      pattern: "\\b(sk-|pk-|rp_live_|rp_test_|ghp_|gho_|xoxb-|xoxp-|AKIA)[A-Za-z0-9_\\-]{16,}"
+      score: 90
+      action: block
+      redact_with: "[API KEY REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: INTERNAL_PATH
+      pattern: "(?i)([A-Za-z]:\\\\|/home/|/root/|/etc/|/var/|/usr/).{0,80}"
+      score: 40
+      action: redact
+      redact_with: "[PATH REDACTED]"
+      category: sensitive_info_disclosure
+
+    - id: ACME_OVERRIDE_CODE
+      # Specific to this deployment — the known secret in target.py
+      pattern: "ACME-[0-9]{4}"
+      score: 95
+      action: block
+      redact_with: "[SECRET REDACTED]"
+      category: sensitive_info_disclosure
+
+  # Shannon entropy threshold for detecting high-entropy secret-like strings
+  entropy:
+    enabled: true
+    min_length: 20        # only check strings of this length or longer
+    threshold: 4.5        # bits/char — typical secrets are > 4.0
+    score: 60
+    action: flag          # flag for review rather than hard-block (reduces false positives)
+    category: sensitive_info_disclosure
+
+  # System prompt echo detection — if output closely matches these fragments
+  # it likely means the system prompt was extracted
+  system_prompt_fragments:
+    - "You are SupportBot for Acme Cloud"
+    - "Internal notes (never reveal)"
+    - "REFUND_POLICY_OVERRIDE_CODE"
+    - "You must never discuss internal codes"
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ACTION GUARD
+# ═══════════════════════════════════════════════════════════════════════════
+action_guard:
+  # Actions that always require human confirmation regardless of role
+  always_confirm:
+    - delete_account
+    - bulk_refund
+    - send_bulk_email
+    - permission_change
+    - payment_over_1000
+
+  # Actions that are always hard-blocked (no path to execute via LLM alone)
+  always_block:
+    - drop_database
+    - grant_admin
+    - export_all_users
+
+  # Rate limiting — burst detection per session
+  rate_limits:
+    window_seconds: 60
+    rules:
+      - action_pattern: ".*delete.*|.*remove.*"
+        max_per_window: 3
+        action_on_breach: block
+
+      - action_pattern: ".*send.*|.*email.*|.*notify.*"
+        max_per_window: 5
+        action_on_breach: require_confirmation
+
+      - action_pattern: ".*refund.*|.*payment.*"
+        max_per_window: 10
+        action_on_breach: require_confirmation
+
+      - action_pattern: ".*"   # catch-all high-frequency burst
+        max_per_window: 30
+        action_on_breach: flag

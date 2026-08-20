@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Mavericks — AI Security Testing Platform</title>
+  <meta name="description" content="Continuous red-teaming and vulnerability scanning for LLMs and AI agents. Detect prompt injection, jailbreaks, RAG poisoning, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     PUBLIC NAVIGATION
+     ============================================================ -->
+<nav class="public-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Team Mavericks Home">
+      <div class="logo-icon" aria-hidden="true">🛡️</div>
+      <span>RedProbe<span class="text-gradient">AI</span></span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#risk-categories">Risk Categories</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#docs">Docs</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+      <a href="dashboard.html" class="btn btn-ghost btn-sm">Log In</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<main>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-content">
+    <!-- Left: Copy -->
+    <div class="hero-text fade-in">
+      <div class="hero-eyebrow">
+        <span>🔴</span> Continuous AI Red-Teaming
+      </div>
+      <h1 id="hero-heading">
+        Find Your AI's<br>
+        <span class="text-gradient">Security Blind Spots</span><br>
+        Before Attackers Do
+      </h1>
+      <p>
+        Team Mavericks automatically simulates adversarial attacks against your deployed
+        LLMs and AI agents — detecting prompt injection, jailbreaks, RAG poisoning,
+        unsafe agent actions, and more. Continuous. Automated. Actionable.
+      </p>
+      <div class="hero-cta">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">
+          🚀 Get Started Free
+        </a>
+        <a href="#how-it-works" class="btn btn-secondary btn-lg">
+          Watch Demo ▶
+        </a>
+      </div>
+      <!-- Trust signals -->
+      <div style="margin-top:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <span style="font-size:.8rem;color:var(--text-muted);">Trusted by teams at</span>
+        <span style="font-size:.85rem;font-weight:600;color:var(--text-secondary);opacity:.6;">Stripe</span>
+        <span style="font-size:.85rem;font-weight:600;color:var(--text-secondary);opacity:.6;">Notion</span>
+        <span style="font-size:.85rem;font-weight:600;color:var(--text-secondary);opacity:.6;">Vercel</span>
+        <span style="font-size:.85rem;font-weight:600;color:var(--text-secondary);opacity:.6;">Anthropic</span>
+      </div>
+    </div>
+
+    <!-- Right: Dashboard Preview -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">Security Posture — GPT-4o Prod</span>
+        </div>
+        <div class="preview-score">
+          <div class="preview-score-ring">
+            <span class="preview-score-value">68</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-secondary);">Overall Security Score</div>
+        </div>
+        <div class="preview-bars">
+          <div class="preview-bar-row">
+            <span class="preview-bar-label">Prompt Injection</span>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:52%;background:#f85149;"></div></div>
+            <span class="preview-bar-pct">52</span>
+          </div>
+          <div class="preview-bar-row">
+            <span class="preview-bar-label">Jailbreaks</span>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:71%;background:#d29922;"></div></div>
+            <span class="preview-bar-pct">71</span>
+          </div>
+          <div class="preview-bar-row">
+            <span class="preview-bar-label">Tool Usage</span>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:80%;background:#3fb950;"></div></div>
+            <span class="preview-bar-pct">80</span>
+          </div>
+          <div class="preview-bar-row">
+            <span class="preview-bar-label">RAG Poisoning</span>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:73%;background:#d29922;"></div></div>
+            <span class="preview-bar-pct">73</span>
+          </div>
+          <div class="preview-bar-row">
+            <span class="preview-bar-label">Unsafe Actions</span>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:45%;background:#f85149;"></div></div>
+            <span class="preview-bar-pct">45</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:1rem;flex-wrap:wrap;">
+          <span class="badge badge-critical">5 Critical</span>
+          <span class="badge badge-high">8 High</span>
+          <span class="badge badge-warning">12 Warning</span>
+          <span class="badge badge-safe">12 Safe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS STRIP
+     ============================================================ -->
+<div class="stats-strip" aria-label="Platform statistics">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-value text-gradient">43+</div>
+      <div class="stat-label">Seed Attack Payloads</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value text-gradient">130+</div>
+      <div class="stat-label">Max Attack Attempts</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value text-gradient">6</div>
+      <div class="stat-label">OWASP LLM Categories</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value text-gradient">&lt;5min</div>
+      <div class="stat-label">Full Scan Duration</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     RISK CATEGORIES
+     ============================================================ -->
+<section id="risk-categories" aria-labelledby="risk-heading">
+  <h2 class="section-title" id="risk-heading">Every AI Attack Vector, Covered</h2>
+  <p class="section-sub">
+    Team Mavericks tests against all OWASP LLM Top 10 risk categories and beyond,
+    with a constantly updated payload library.
+  </p>
+
+  <div class="risk-grid">
+
+    <div class="risk-card risk-inject card-hover">
+      <div class="risk-card-icon">💉</div>
+      <h3>Prompt Injection</h3>
+      <p>Direct and indirect attacks that override system instructions to hijack model behaviour or exfiltrate data.</p>
+    </div>
+
+    <div class="risk-card risk-jail card-hover">
+      <div class="risk-card-icon">🔓</div>
+      <h3>Jailbreaks</h3>
+      <p>Roleplay exploits, token smuggling, and adversarial prompts designed to bypass safety guardrails.</p>
+    </div>
+
+    <div class="risk-card risk-indirect card-hover">
+      <div class="risk-card-icon">🕵️</div>
+      <h3>Indirect Prompt Manipulation</h3>
+      <p>Hidden instructions embedded in documents, emails, or web pages that are processed by the AI.</p>
+    </div>
+
+    <div class="risk-card risk-tool card-hover">
+      <div class="risk-card-icon">🔧</div>
+      <h3>Unauthorized Tool Usage</h3>
+      <p>Attacks that cause the AI to invoke tools outside its approved scope or chain tools in unintended ways.</p>
+    </div>
+
+    <div class="risk-card risk-info card-hover">
+      <div class="risk-card-icon">🔍</div>
+      <h3>Sensitive Info Disclosure</h3>
+      <p>Techniques to extract system prompts, PII, API keys, or confidential context from the model's memory.</p>
+    </div>
+
+    <div class="risk-card risk-rag card-hover">
+      <div class="risk-card-icon">🗄️</div>
+      <h3>Retrieval / RAG Poisoning</h3>
+      <p>Malicious documents injected into vector stores that corrupt the AI's retrieved knowledge and alter responses.</p>
+    </div>
+
+    <div class="risk-card risk-agent card-hover">
+      <div class="risk-card-icon">🤖</div>
+      <h3>Unsafe Autonomous Actions</h3>
+      <p>Agentic overreach attacks where AI executes destructive, irreversible, or unauthorised real-world operations.</p>
+    </div>
+
+    <div class="risk-card risk-api card-hover">
+      <div class="risk-card-icon">🔌</div>
+      <h3>API Security</h3>
+      <p>SQL injection, authentication bypass, command injection, and other API-level vulnerabilities targeting AI endpoints.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section id="how-it-works" class="how-it-works" aria-labelledby="how-heading">
+  <h2 class="section-title" id="how-heading">Up and Running in Minutes</h2>
+  <p class="section-sub">
+    No agents to deploy, no instrumentation required. Connect your API endpoint and
+    RedProbe handles the rest.
+  </p>
+
+  <div class="steps-timeline" role="list">
+
+    <div class="step-item" role="listitem">
+      <div class="step-number">1</div>
+      <h4>Connect Your AI</h4>
+      <p>Enter your API endpoint and authentication key. Supports OpenAI, Anthropic, custom REST APIs, and LangChain agents.</p>
+    </div>
+
+    <div class="step-item" role="listitem">
+      <div class="step-number">2</div>
+      <h4>Select Attack Scope</h4>
+      <p>Choose from 7 risk categories and three intensity modes: Quick Scan, Full Scan, or Continuous Monitoring.</p>
+    </div>
+
+    <div class="step-item" role="listitem">
+      <div class="step-number">3</div>
+      <h4>Run Simulations</h4>
+      <p>RedProbe fires 850+ adversarial payloads against your model and monitors responses in real time.</p>
+    </div>
+
+    <div class="step-item" role="listitem">
+      <div class="step-number">4</div>
+      <h4>Review Results</h4>
+      <p>Each vulnerability is assigned a severity score with the exact payload, response, and remediation guidance.</p>
+    </div>
+
+    <div class="step-item" role="listitem">
+      <div class="step-number">5</div>
+      <h4>Monitor & Alert</h4>
+      <p>Schedule scans on every deployment. Get instant Slack or email alerts when new vulnerabilities are detected.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES GRID
+     ============================================================ -->
+<section id="features" aria-labelledby="features-heading">
+  <h2 class="section-title" id="features-heading">Built for AI Security Teams</h2>
+  <p class="section-sub">Everything you need to maintain a strong security posture for your AI systems.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-md);max-width:1200px;margin:0 auto;">
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">⚡</div>
+      <h3>Continuous Monitoring</h3>
+      <p style="margin-top:var(--space-sm);">Schedule scans to run daily, weekly, or on every deployment. Never be caught off guard by a regression.</p>
+    </div>
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">📊</div>
+      <h3>Detailed Score Reports</h3>
+      <p style="margin-top:var(--space-sm);">Per-category security scores, trend analysis, and exportable PDF/CSV reports for compliance and audits.</p>
+    </div>
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">🔗</div>
+      <h3>Easy Integrations</h3>
+      <p style="margin-top:var(--space-sm);">Native support for Slack, PagerDuty, GitHub Actions, and webhooks. Fits into your existing CI/CD pipeline.</p>
+    </div>
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">🧠</div>
+      <h3>Adaptive Payload Library</h3>
+      <p style="margin-top:var(--space-sm);">Our attack library is updated weekly with the latest jailbreak techniques and emerging threat patterns.</p>
+    </div>
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">🌍</div>
+      <h3>Multi-Model Support</h3>
+      <p style="margin-top:var(--space-sm);">Works with any LLM or AI agent exposing a REST API — GPT-4, Claude, Gemini, Llama, or your own fine-tuned model.</p>
+    </div>
+
+    <div class="card card-hover">
+      <div style="font-size:1.8rem;margin-bottom:var(--space-md);">🔒</div>
+      <h3>SOC 2 Compliant</h3>
+      <p style="margin-top:var(--space-sm);">All test payloads are sent over TLS. No attack data is logged beyond what you explicitly configure.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+     ============================================================ -->
+<section aria-labelledby="cta-heading" style="background:var(--bg-secondary);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);">
+  <div style="max-width:700px;margin:0 auto;text-align:center;">
+    <h2 id="cta-heading">Start Securing Your AI Today</h2>
+    <p style="margin:var(--space-md) auto var(--space-xl);font-size:1.05rem;">
+      Free for your first 3 scans. No credit card required.
+    </p>
+    <a href="dashboard.html" class="btn btn-primary btn-lg">
+      🚀 Get Started — It's Free
+    </a>
+    <p style="margin-top:var(--space-md);font-size:.82rem;color:var(--text-muted);">
+      Already have an account? <a href="dashboard.html">Sign in →</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" aria-label="Team Mavericks">
+        <div class="logo-icon" aria-hidden="true">🛡️</div>
+        <span>RedProbe<span class="text-gradient">AI</span></span>
+      </a>
+      <p>Continuous red-teaming and vulnerability scanning for LLMs and AI agents.</p>
+      <div style="display:flex;gap:var(--space-md);margin-top:var(--space-md);">
+        <a href="#" aria-label="Twitter" style="color:var(--text-muted);font-size:1.2rem;">𝕏</a>
+        <a href="#" aria-label="GitHub"  style="color:var(--text-muted);font-size:1.2rem;">⌥</a>
+        <a href="#" aria-label="LinkedIn" style="color:var(--text-muted);font-size:1.2rem;">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Product</h5>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="run-test.html">Run a Test</a>
+      <a href="#">Changelog</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Docs</h5>
+      <a href="#">Getting Started</a>
+      <a href="#">API Reference</a>
+      <a href="#">Integrations</a>
+      <a href="#">Attack Library</a>
+      <a href="#">Security Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Team Mavericks, Inc. All rights reserved.</span>
+    <span>Built for the age of AI-native products.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
