@@ -32,7 +32,7 @@
   // ── 2. Your Railway backend URL — UPDATE THIS after Railway deployment ──
   //    Example: 'https://team-mavericks.up.railway.app'
   //    Leave as empty string and it will be auto-detected or fallback to same-origin.
-  const RAILWAY_BACKEND_URL = '';   // <-- PASTE YOUR RAILWAY URL HERE
+  const RAILWAY_BACKEND_URL = 'https://ai-security-production-ca75.up.railway.app';
 
   // ── 3. Runtime environment detection ───────────────────────────────────
   const hostname = window.location.hostname;
